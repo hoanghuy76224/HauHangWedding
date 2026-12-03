@@ -32,13 +32,13 @@ th{color:var(--mute);font-weight:500;font-size:12px;text-transform:uppercase;let
 .side{background:var(--gl);color:var(--gd)}
 .wish{color:var(--mute);font-size:13px;margin-top:3px}
 .link{font-size:12px;color:var(--mute);word-break:break-all}
-.hide{display:none}.empty{color:var(--mute);text-align:center;padding:18px}
+.hide{display:none!important}#gf input,#gf select,#gcf input{flex:1 1 140px}.gmsg{color:var(--mute);font-size:13px;margin-top:8px;min-height:18px}.empty{color:var(--mute);text-align:center;padding:18px}
 #toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:var(--ink);color:#fff;padding:9px 16px;border-radius:99px;font-size:14px;opacity:0;transition:.3s;pointer-events:none}#toast.on{opacity:1}
 @media(max-width:640px){.stats{grid-template-columns:repeat(2,1fr)}thead{display:none}tr{display:block;border-bottom:1px solid var(--line);padding:8px 0}td{display:block;border:0;padding:2px 0}}
 #lock{position:fixed;inset:0;z-index:99;background:#f6f7f2;display:flex;align-items:center;justify-content:center;padding:16px}#lock form{background:#fff;border:1px solid var(--line);border-radius:14px;padding:22px;width:100%;max-width:340px;text-align:center}#lock h1{margin-bottom:4px}#lock input{width:100%;margin:14px 0 10px}#lock .btn{width:100%}#lerr{color:#9a4a42;font-size:13px;min-height:18px;margin-top:8px}
 </style></head><body><div id="lock"><form id="lf"><h1>Quốc Hậu &amp; Thu Hằng</h1><div class="sub">Nhập mật khẩu để vào trang quản lý</div><input id="lp" type="password" autocomplete="current-password" placeholder="Mật khẩu"><button class="btn">Vào</button><div id="lerr"></div></form></div><div class="wrap">
 <h1>Quốc Hậu &amp; Thu Hằng</h1><div class="sub">Trang quản lý thiệp cưới</div>
-<div class="tabs"><button class="on" data-t="rsvp">Xác nhận tham dự</button><button data-t="guest">Tên khách mời</button></div>
+<div class="tabs"><button class="on" data-t="rsvp">Xác nhận tham dự</button><button data-t="guest">Tên khách mời</button><button data-t="gift">Tiền mừng</button></div>
 
 <section id="t-rsvp">
 <div class="stats"><div class="stat"><b id="s1">0</b><small>Lượt xác nhận</small></div><div class="stat"><b id="s2">0</b><small>Sẽ đến</small></div><div class="stat"><b id="s3">0</b><small>Tổng số người</small></div><div class="stat"><b id="s4">0</b><small>Không đến</small></div></div>
@@ -53,13 +53,21 @@ th{color:var(--mute);font-weight:500;font-size:12px;text-transform:uppercase;let
 <div class="row" style="margin-top:8px"><button class="btn" id="add">Tạo link</button><span style="color:var(--mute);font-size:13px;align-self:center">Không nhập tên thì thiệp hiện Quý gia đình</span></div></div>
 <div class="card"><h2>Danh sách link</h2><div class="row" style="margin-bottom:8px"><button class="btn ghost sm" id="cpall">Copy tất cả</button><button class="btn ghost sm" id="clr">Xóa danh sách</button></div><div id="gls"></div></div>
 </section>
+<section id="t-gift" class="hide">
+<div class="card" id="gLock"><h2>Sổ tiền mừng</h2><form id="gLf" class="row"><input id="gPw" type="password" placeholder="Mật khẩu sổ tiền mừng" autocomplete="off" required><button class="btn">Mở sổ</button></form><div class="gmsg" id="gLm"></div></div>
+<div id="gApp" class="hide">
+<div class="stats"><div class="stat"><b id="g1">0</b><small>Tổng tiền (đ)</small></div><div class="stat"><b id="g2">0</b><small>Số phong bì</small></div><div class="stat"><b id="g3">0</b><small>Tiền mặt (đ)</small></div><div class="stat"><b id="g4">0</b><small>Chuyển khoản (đ)</small></div></div>
+<div class="card"><h2 id="gTitle">Ghi phong bì</h2><form id="gf" class="row"><input id="gn" maxlength="80" placeholder="Tên khách" required><input id="ga" inputmode="numeric" placeholder="Số tiền (đ)"><select id="gm"><option>Tiền mặt</option><option>Chuyển khoản</option><option>Vàng / quà</option></select><select id="gs"><option>Nhà trai</option><option>Nhà gái</option><option>Bạn chung</option></select><input id="go" maxlength="200" placeholder="Ghi chú"><button class="btn" id="gSave">Lưu</button><button class="btn ghost hide" type="button" id="gCancel">Hủy sửa</button></form></div>
+<div class="card"><div class="row" style="margin-bottom:10px"><input id="gq" placeholder="Tìm tên…"><button class="btn ghost" id="gCsv">Xuất Excel</button><button class="btn ghost" id="gOut">Khóa sổ</button></div><div id="gList"></div></div>
+<div class="card"><h2>Đổi mật khẩu sổ</h2><form id="gcf" class="row"><input id="gOld" type="password" placeholder="Mật khẩu cũ" required><input id="gNew" type="password" placeholder="Mật khẩu mới (từ 6 ký tự)" minlength="6" required><button class="btn" id="gChg">Đổi</button></form><div class="gmsg" id="gCm"></div></div>
+</div></section>
 </div><div id="toast"></div>
 <script type="module">
 const $=s=>document.querySelector(s),BASE='https://hauhangwedding.khunglongcon.com/';
 const esc=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const toast=t=>{const e=$('#toast');e.textContent=t;e.classList.add('on');setTimeout(()=>e.classList.remove('on'),1600)};
 const copy=t=>navigator.clipboard.writeText(t).then(()=>toast('Đã copy')).catch(()=>prompt('Copy:',t));
-document.querySelectorAll('.tabs button').forEach(b=>b.onclick=()=>{document.querySelectorAll('.tabs button').forEach(x=>x.classList.toggle('on',x==b));$('#t-rsvp').classList.toggle('hide',b.dataset.t!='rsvp');$('#t-guest').classList.toggle('hide',b.dataset.t!='guest')});
+document.querySelectorAll('.tabs button').forEach(b=>b.onclick=()=>{document.querySelectorAll('.tabs button').forEach(x=>x.classList.toggle('on',x==b));$('#t-rsvp').classList.toggle('hide',b.dataset.t!='rsvp');$('#t-guest').classList.toggle('hide',b.dataset.t!='guest');$('#t-gift').classList.toggle('hide',b.dataset.t!='gift')});
 
 const HASH='9e46ac09abc5bf8586a149c1b13b0d8c1760a3756ee0a6fc18b597dc80d8059b';
 const sha=async t=>[...new Uint8Array(await crypto.subtle.digest('SHA-256',new TextEncoder().encode(t)))].map(x=>x.toString(16).padStart(2,'0')).join('');
@@ -93,6 +101,26 @@ $('#gls').onclick=e=>{const c=e.target.dataset.c,d=e.target.dataset.d;if(c!=null
 $('#cpall').onclick=()=>gs.length&&copy(gs.map(g=>g.n+': '+mk(g.n,g.s)).join('\n'));
 $('#clr').onclick=()=>{if(confirm('Xóa toàn bộ danh sách link?')){gs=[];save();rg()}};
 rg();
+
+/* Sổ tiền mừng: dữ liệu nằm dưới khoá suy ra từ mật khẩu sổ */
+const GV="ffa5d922bdb49b18b67b0a4b41a3620f2a28c4322beda4ca9da70c4d7e0d9d72",GC='giftbook_hauhang',GM='giftbook_hauhang_meta';
+const gkey=async p=>(await sha('hh-gift-key|'+p)).slice(0,40),num=n=>(+n||0).toLocaleString('vi-VN');
+let K=null,G=[],eid=null,stop=null;
+const ents=k=>F.collection(db,GC,k,'entries');
+async function valid(p){const changed=(await F.getDoc(F.doc(db,GM,'state'))).exists();return changed?(await F.getDoc(F.doc(db,GC,await gkey(p)))).exists():await sha('hh-gift-verify|'+p)===GV}
+function reset(){eid=null;$('#gf').reset();$('#gTitle').textContent='Ghi phong bì';$('#gCancel').classList.add('hide')}
+function rGift(){const sum=a=>a.reduce((t,x)=>t+(x.amount||0),0),q=$('#gq').value.trim().toLowerCase();
+ $('#g1').textContent=num(sum(G));$('#g2').textContent=G.length;$('#g3').textContent=num(sum(G.filter(x=>x.method=='Tiền mặt')));$('#g4').textContent=num(sum(G.filter(x=>x.method=='Chuyển khoản')));
+ const v=G.filter(x=>!q||String(x.name).toLowerCase().includes(q));
+ $('#gList').innerHTML=v.length?'<table><tbody>'+v.map(x=>`<tr><td><b>${esc(x.name)}</b><div class="wish">${esc([x.side,x.method,x.note].filter(Boolean).join(' · '))}</div></td><td>${num(x.amount)} đ</td><td style="text-align:right;white-space:nowrap"><button class="btn ghost sm" data-e="${x.id}">Sửa</button> <button class="btn ghost sm" data-x="${x.id}">Xóa</button></td></tr>`).join('')+'</tbody></table>':'<div class="empty">Chưa ghi phong bì nào</div>'}
+function openBook(){$('#gLock').classList.add('hide');$('#gApp').classList.remove('hide');stop=F.onSnapshot(ents(K),s=>{G=s.docs.map(d=>({...d.data(),id:d.id})).sort((a,b)=>(b.at||0)-(a.at||0));rGift()},()=>{$('#gList').innerHTML='<div class="empty">Không tải được sổ</div>'})}
+function lockBook(){stop&&stop();stop=null;K=null;G=[];reset();$('#gList').innerHTML='';$('#gApp').classList.add('hide');$('#gLock').classList.remove('hide')}
+$('#gLf').onsubmit=async e=>{e.preventDefault();const p=$('#gPw').value;$('#gLm').textContent='Đang mở…';try{if(!await valid(p)){$('#gLm').textContent='Sai mật khẩu';return}K=await gkey(p);$('#gPw').value='';$('#gLm').textContent='';openBook()}catch(x){$('#gLm').textContent='Không mở được, kiểm tra mạng rồi thử lại'}};
+$('#gf').onsubmit=async e=>{e.preventDefault();const name=$('#gn').value.trim();if(!name)return;const d={name,amount:Math.min(1e9,+$('#ga').value.replace(/\D/g,'')||0),method:$('#gm').value,side:$('#gs').value,note:$('#go').value.trim()};$('#gSave').disabled=true;try{if(eid)await F.updateDoc(F.doc(db,GC,K,'entries',eid),d);else await F.addDoc(ents(K),{...d,at:Date.now()});reset();toast('Đã lưu')}catch(x){toast('Không lưu được')}$('#gSave').disabled=false};
+$('#gCancel').onclick=reset;$('#gq').oninput=rGift;$('#gOut').onclick=lockBook;
+$('#gList').onclick=async e=>{const {e:ed,x:del}=e.target.dataset;if(ed){const x=G.find(g=>g.id==ed);eid=ed;$('#gn').value=x.name;$('#ga').value=x.amount||'';$('#gm').value=x.method;$('#gs').value=x.side;$('#go').value=x.note||'';$('#gTitle').textContent='Sửa phong bì';$('#gCancel').classList.remove('hide');$('#gf').scrollIntoView({behavior:'smooth',block:'center'})}if(del){const x=G.find(g=>g.id==del);if(confirm('Xóa phong bì của '+x.name+'? Không khôi phục được.'))try{await F.deleteDoc(F.doc(db,GC,K,'entries',del))}catch(err){toast('Không xóa được')}}};
+$('#gCsv').onclick=()=>{const c=s=>{let v=String(s??'');if(/^[=+\-@]/.test(v))v="'"+v;return '"'+v.replace(/"/g,'""')+'"'};const a=document.createElement('a');a.href=URL.createObjectURL(new Blob(['\ufeffTên,Số tiền,Hình thức,Bên,Ghi chú\n'+G.map(x=>[x.name,x.amount,x.method,x.side,x.note].map(c).join(',')).join('\n')],{type:'text/csv'}));a.download='tien-mung-hau-hang.csv';a.click()};
+$('#gcf').onsubmit=async e=>{e.preventDefault();const o=$('#gOld').value,n=$('#gNew').value,m=$('#gCm');$('#gChg').disabled=true;m.textContent='Đang đổi…';try{const ok=K===await gkey(o),nk=await gkey(n);if(!ok)m.textContent='Mật khẩu cũ không đúng';else if(nk===K)m.textContent='Mật khẩu mới trùng mật khẩu cũ';else{const old=K,docs=(await F.getDocs(ents(old))).docs;await F.setDoc(F.doc(db,GC,nk),{createdAt:F.serverTimestamp()});for(const d of docs)await F.setDoc(F.doc(db,GC,nk,'entries',d.id),d.data());await F.setDoc(F.doc(db,GM,'state'),{changed:true,at:F.serverTimestamp()});for(const d of docs)await F.deleteDoc(F.doc(db,GC,old,'entries',d.id));await F.deleteDoc(F.doc(db,GC,old));stop&&stop();K=nk;openBook();$('#gcf').reset();m.textContent='Đã đổi mật khẩu sổ'}}catch(x){m.textContent='Chưa đổi được, thử lại'}$('#gChg').disabled=false};
 }
 const unlock=()=>{$('#lock').remove();start()};
 if(ok)unlock();else{$('#lp').focus();$('#lf').onsubmit=async e=>{e.preventDefault();if(await sha($('#lp').value)===HASH){try{sessionStorage.setItem('hauhang_ok',HASH)}catch(e){}unlock()}else{$('#lerr').textContent='Sai mật khẩu';$('#lp').value=''}}}
