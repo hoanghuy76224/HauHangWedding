@@ -89,7 +89,7 @@ function render(){
 F.onSnapshot(F.query(F.collection(db,"rsvp_hauhang"),F.orderBy("createdAt","desc")),s=>{rows=s.docs.map(d=>({...d.data(),id:d.id,t:d.data().createdAt?.toDate?.()}));render()},e=>{$('#tb').innerHTML='<tr><td colspan="6" class="empty">Không tải được dữ liệu</td></tr>'});
 ['#q','#ft'].forEach(k=>$(k).oninput=render);
 $('#tb').onclick=async e=>{const id=e.target.dataset.x;if(!id)return;const r=rows.find(x=>x.id==id);if(!confirm('Xóa xác nhận và lời chúc của '+(r?.name||'')+'? Không khôi phục được.'))return;try{await F.deleteDoc(F.doc(db,'rsvp_hauhang',id));toast('Đã xóa')}catch(err){toast('Không xóa được')}};
-$('#csv').onclick=()=>{const c=s=>'"'+String(s??'').replace(/"/g,'""')+'"';const t='﻿Tên,Tham dự,Số người,Bên,Lời chúc,Thời gian\n'+rows.map(r=>[r.name,r.attend=='co'?'Sẽ đến':'Không đến',r.attend=='co'?(+r.count||1):0,'Thiệp mời',r.wish,fmt(r.t)].map(c).join(',')).join('\n');const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([t],{type:'text/csv'}));a.download='rsvp-quyet-nga.csv';a.click()};
+$('#csv').onclick=()=>{const c=s=>'"'+String(s??'').replace(/"/g,'""')+'"';const t='﻿Tên,Tham dự,Số người,Bên,Lời chúc,Thời gian\n'+rows.map(r=>[r.name,r.attend=='co'?'Sẽ đến':'Không đến',r.attend=='co'?(+r.count||1):0,'Thiệp mời',r.wish,fmt(r.t)].map(c).join(',')).join('\n');const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([t],{type:'text/csv'}));a.download='rsvp-hau-hang.csv';a.click()};
 
 /* Guest links */
 const KEY='hauhang_guests';let gs=[];try{gs=JSON.parse(localStorage.getItem(KEY)||'[]')}catch(e){}
